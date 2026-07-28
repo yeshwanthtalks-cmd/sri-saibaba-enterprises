@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sri Saibaba Enterprises | Sewing Machine Sales &amp; Service, Hosur</title>
+<meta name="description" content="Sri Saibaba Enterprises - Dealers in all types of sewing machines, sales and service in Hosur. Industrial, domestic, overlock, zigzag machines, spare parts and expert repair.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Work+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+  /* ============ EDITABLE CONFIG — quick reference ============
+     Business name, tagline, phone numbers, address & about copy
+     all live as plain text below in the HTML body. Colors and
+     fonts are tokenized here at the top of the CSS.
+     ================================================================ */
+
+  :root{
+    --navy: #12162C;
+    --navy-2: #1D2447;
+    --navy-3: #262f5c;
+    --gold: #D8A63D;
+    --gold-soft: #f0d493;
+    --thread: #A63446;
+    --fabric: #F4F0E6;
+    --fabric-2: #ECE5D4;
+    --ink: #1C1D22;
+    --muted: #666b74;
+    --white: #ffffff;
+
+    --display: 'Big Shoulders Display', sans-serif;
+    --body: 'Work Sans', sans-serif;
+    --mono: 'Space Mono', monospace;
+  }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0;
+    font-family:var(--body);
+    color:var(--ink);
+    background:var(--fabric);
+    -webkit-font-smoothing:antialiased;
+  }
+  img{ max-width:100%; display:block; }
+  a{ color:inherit; text-decoration:none; }
+  ul{ margin:0; padding:0; list-style:none; }
+  button{ font-family:inherit; cursor:pointer; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important; }
+  }
+
+  /* ---------- running-stitch signature motif ---------- */
+  .stitch{
+    height:10px;
+    width:100%;
+    background-image: repeating-linear-gradient(
+      to right,
+      var(--thread) 0 14px,
+      transparent 14px 26px
+    );
+    background-size: 26px 2px;
+    background-repeat: repeat-x;
+    background-position: 0 center;
+    animation: sew 2.4s linear infinite;
+    opacity:0.9;
+  }
+  .stitch.gold{ background-image: repeating-linear-gradient(to right, var(--gold) 0 14px, transparent 14px 26px); }
+  .stitch.dark{ background-image: repeating-linear-gradient(to right, var(--navy) 0 14px, transparent 14px 26px); }
+  @keyframes sew{
+    0%{ background-position: 0 center; }
+    100%{ background-position: 52px center; }
+  }
+
+  .stitch-divider{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin: 0 auto;
+  }
+  .stitch-divider .stitch{ flex:1; }
+  .stitch-divider .needle{
+    width:16px; height:16px;
+    flex:0 0 auto;
+  }
+
+  /* ---------- focus visibility ---------- */
+  a:focus-visible, button:focus-visible{
+    outline:3px solid var(--gold);
+    outline-offset:3px;
+    border-radius:4px;
+  }
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;
+    top:0;
+    z-index:100;
+    background: var(--navy);
+    border-bottom: 4px solid var(--gold);
+  }
+  .nav-wrap{
+    max-width:1200px;
+    margin:0 auto;
+    padding: 14px 24px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .brand-badge{
+    width:46px;height:46px;border-radius:50%;
+    background: radial-gradient(circle at 35% 30%, var(--gold-soft), var(--gold) 60%, #a97c1f 100%);
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--display);
+    font-weight:800;
+    color:var(--navy);
+    font-size:20px;
+    flex:0 0 auto;
+    box-shadow: 0 0 0 3px var(--navy-3);
+  }
+  .brand-text{ line-height:1.05; }
+  .brand-text .name{
+    font-family:var(--display);
+    font-size: clamp(20px, 3vw, 26px);
+    font-weight:800;
+    color:var(--white);
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+  }
+  .brand-text .sub{
+    font-family:var(--mono);
+    font-size:10.5px;
+    color:var(--gold-soft);
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+  }
+  nav.main-nav{
+    display:flex;
+    align-items:center;
+    gap:6px;
+  }
+  nav.main-nav a, nav.main-nav button.nav-btn{
+    background:none;
+    border:none;
+    color:var(--white);
+    font-family:var(--body);
+    font-weight:600;
+    font-size:14.5px;
+    padding:10px 14px;
+    border-radius:6px;
+    transition: background .2s, color .2s;
+  }
+  nav.main-nav a:hover, nav.main-nav button.nav-btn:hover{
+    background: var(--navy-3);
+    color: var(--gold-soft);
+  }
+  .nav-call{
+    background: var(--thread) !important;
+    color: var(--white) !important;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .nav-call:hover{ background:#8a2b39 !important; color:var(--white) !important; }
+
+  .menu-toggle{
+    display:none;
+    background:none;border:2px solid var(--gold);border-radius:6px;
+    color:var(--white);
+    width:42px;height:38px;
+    align-items:center;justify-content:center;
+    font-size:20px;
+  }
+
+  @media (max-width: 880px){
+    nav.main-nav{
+      position:absolute;
+      top:100%; left:0; right:0;
+      background:var(--navy);
+      flex-direction:column;
+      align-items:stretch;
+      padding:10px 16px 18px;
+      border-bottom:4px solid var(--gold);
+      display:none;
+    }
+    nav.main-nav.open{ display:flex; }
+    nav.main-nav a, nav.main-nav button.nav-btn{ text-align:left; width:100%; }
+    .menu-toggle{ display:flex; }
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    background: linear-gradient(180deg, var(--navy) 0%, var(--navy-2) 100%);
+    color:var(--white);
+    overflow:hidden;
+    padding: 72px 24px 90px;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image:
+      repeating-linear-gradient(120deg, rgba(216,166,61,0.05) 0 2px, transparent 2px 60px);
+    pointer-events:none;
+  }
+  .hero-inner{
+    max-width:1200px;
+    margin:0 auto;
+    position:relative;
+    display:grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap:48px;
+    align-items:center;
+  }
+  @media (max-width:900px){
+    .hero-inner{ grid-template-columns:1fr; }
+  }
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12.5px;
+    letter-spacing:2.5px;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:14px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow .dot{ width:8px;height:8px;border-radius:50%;background:var(--thread); }
+  .hero h1{
+    font-family:var(--display);
+    font-weight:900;
+    text-transform:uppercase;
+    font-size: clamp(42px, 6.4vw, 78px);
+    line-height:0.96;
+    letter-spacing:0.5px;
+    margin:0 0 22px;
+  }
+  .hero h1 .accent{ color:var(--gold); }
+  .hero p.lead{
+    font-size:17.5px;
+    line-height:1.65;
+    max-width:520px;
+    color:#d7dae6;
+    margin: 0 0 30px;
+  }
+  .hero-stitch{ max-width:520px; margin: 0 0 30px; }
+  .hero-cta{
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:15px 26px;
+    border-radius:8px;
+    font-weight:700;
+    font-size:15px;
+    border:2px solid transparent;
+    transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+  }
+  .btn:hover{ transform:translateY(-2px); }
+  .btn-primary{
+    background: var(--gold);
+    color: var(--navy);
+    box-shadow: 0 6px 0 #a97c1f;
+  }
+  .btn-primary:hover{ box-shadow:0 8px 0 #a97c1f; background:var(--gold-soft); }
+  .btn-outline{
+    border-color: rgba(255,255,255,0.35);
+    color: var(--white);
+  }
+  .btn-outline:hover{ border-color:var(--gold); background:rgba(216,166,61,0.08); }
+  .btn-thread{
+    background:var(--thread);
+    color:var(--white);
+    box-shadow: 0 6px 0 #7c2634;
+  }
+  .btn-thread:hover{ box-shadow:0 8px 0 #7c2634; }
+
+  /* hero machine art */
+  .hero-art{
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .machine-card{
+    background: var(--navy-3);
+    border:1px solid rgba(216,166,61,0.35);
+    border-radius:16px;
+    padding:30px;
+    width:100%;
+    max-width:420px;
+    box-shadow: 0 30px 60px -20px rgba(0,0,0,0.6);
+  }
+  .machine-card svg{ width:100%; height:auto; }
+  .machine-caption{
+    font-family:var(--mono);
+    font-size:11.5px;
+    color:var(--gold-soft);
+    text-align:center;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    margin-top:14px;
+  }
+
+  /* ---------- section shell ---------- */
+  section{ padding: 84px 24px; }
+  .section-inner{ max-width:1200px; margin:0 auto; }
+  .section-head{
+    max-width:640px;
+    margin-bottom:48px;
+  }
+  .section-head .eyebrow{ color:var(--thread); }
+  .section-head h2{
+    font-family:var(--display);
+    font-weight:800;
+    text-transform:uppercase;
+    font-size: clamp(30px, 4.4vw, 48px);
+    line-height:1;
+    margin: 0 0 16px;
+    color: var(--navy);
+  }
+  .section-head p{
+    color:var(--muted);
+    font-size:16px;
+    line-height:1.6;
+    margin:0;
+  }
+  .light-on-dark .section-head h2{ color:var(--white); }
+  .light-on-dark .section-head p{ color:#c9cce0; }
+
+  /* ---------- trust strip ---------- */
+  .trust-strip{
+    background:var(--fabric-2);
+    border-top:1px solid rgba(0,0,0,0.06);
+    border-bottom:1px solid rgba(0,0,0,0.06);
+    padding: 22px 24px;
+  }
+  .trust-inner{
+    max-width:1200px;
+    margin:0 auto;
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px 34px;
+    justify-content:space-between;
+    align-items:center;
+  }
+  .trust-item{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:var(--mono);
+    font-size:12.5px;
+    letter-spacing:0.5px;
+    color:var(--navy);
+    text-transform:uppercase;
+    font-weight:700;
+  }
+  .trust-item svg{ width:20px;height:20px;flex:0 0 auto;color:var(--thread); }
+
+  /* ---------- about teaser cards ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap:26px;
+    align-items:start;
+  }
+  @media (max-width:820px){ .about-grid{ grid-template-columns:1fr; } }
+  .about-copy p{ font-size:16px; line-height:1.75; color:#3a3d44; margin:0 0 18px; }
+  .check-list{ display:grid; gap:12px; margin-top:6px; }
+  .check-list li{
+    display:flex; align-items:flex-start; gap:10px;
+    font-weight:600; font-size:15px; color:var(--navy);
+  }
+  .check-list svg{ flex:0 0 auto; width:20px;height:20px; color:var(--thread); margin-top:2px; }
+  .learn-more-card{
+    background:var(--white);
+    border:1px solid rgba(0,0,0,0.08);
+    border-radius:14px;
+    padding:32px;
+    box-shadow: 0 20px 40px -28px rgba(18,22,44,0.25);
+  }
+
+  /* ---------- specialise grid ---------- */
+  .specialise-section{ background:var(--navy); }
+  .spec-grid{
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap:18px;
+  }
+  @media (max-width:980px){ .spec-grid{ grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width:540px){ .spec-grid{ grid-template-columns: 1fr; } }
+  .spec-card{
+    background: var(--navy-2);
+    border:1px solid rgba(216,166,61,0.22);
+    border-radius:14px;
+    padding:26px 22px;
+    transition: border-color .2s, transform .2s;
+  }
+  .spec-card:hover{ border-color:var(--gold); transform:translateY(-4px); }
+  .spec-icon{
+    width:44px;height:44px;
+    border-radius:10px;
+    background: rgba(216,166,61,0.14);
+    display:flex;align-items:center;justify-content:center;
+    margin-bottom:16px;
+  }
+  .spec-icon svg{ width:24px;height:24px;color:var(--gold); }
+  .spec-card h3{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:19px;
+    text-transform:uppercase;
+    letter-spacing:0.3px;
+    color:var(--white);
+    margin:0 0 8px;
+  }
+  .spec-card p{ font-size:14px; color:#b7bad0; line-height:1.55; margin:0; }
+
+  /* ---------- products ---------- */
+  .product-grid{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap:24px;
+  }
+  @media (max-width:920px){ .product-grid{ grid-template-columns: 1fr 1fr; } }
+  @media (max-width:600px){ .product-grid{ grid-template-columns: 1fr; } }
+  .product-card{
+    background:var(--white);
+    border-radius:14px;
+    overflow:hidden;
+    border:1px solid rgba(0,0,0,0.08);
+    box-shadow: 0 16px 32px -26px rgba(18,22,44,0.3);
+  }
+  .product-media{
+    background: linear-gradient(160deg, var(--fabric-2), #ddd4bb);
+    padding:34px 20px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .product-media svg{ width:120px; height:120px; color:var(--navy); }
+  .product-body{ padding:20px 22px 24px; }
+  .product-body .tag{
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--thread);
+    text-transform:uppercase;
+    letter-spacing:1.2px;
+    font-weight:700;
+  }
+  .product-body h3{
+    font-family:var(--display);
+    font-size:22px;
+    text-transform:uppercase;
+    margin:6px 0 10px;
+    color:var(--navy);
+  }
+  .product-body p{ font-size:14.5px; color:var(--muted); line-height:1.6; margin:0; }
+
+  /* ---------- contact ---------- */
+  .contact-section{ background: var(--fabric-2); }
+  .contact-grid{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap:36px;
+  }
+  @media (max-width:900px){ .contact-grid{ grid-template-columns:1fr; } }
+  .contact-card{
+    background:var(--white);
+    border-radius:16px;
+    padding:34px;
+    border:1px solid rgba(0,0,0,0.08);
+  }
+  .contact-row{
+    display:flex;
+    gap:16px;
+    padding: 16px 0;
+    border-bottom: 1px dashed rgba(0,0,0,0.14);
+  }
+  .contact-row:last-child{ border-bottom:none; }
+  .contact-row .ic{
+    width:42px;height:42px;border-radius:10px;
+    background: rgba(166,52,70,0.1);
+    display:flex;align-items:center;justify-content:center;
+    flex:0 0 auto;
+  }
+  .contact-row .ic svg{ width:22px;height:22px;color:var(--thread); }
+  .contact-row .txt .label{
+    font-family:var(--mono);
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:1px;
+    color:var(--muted);
+    margin-bottom:4px;
+  }
+  .contact-row .txt .val{ font-weight:700; font-size:16px; color:var(--navy); }
+  .contact-row .txt .val a{ color:var(--navy); }
+  .contact-row .txt .val a:hover{ color:var(--thread); }
+  .map-wrap{
+    border-radius:16px;
+    overflow:hidden;
+    border:1px solid rgba(0,0,0,0.08);
+    min-height:340px;
+  }
+  .map-wrap iframe{ width:100%; height:100%; min-height:340px; border:0; display:block; }
+
+  /* ---------- footer ---------- */
+  footer{
+    background:var(--navy);
+    color:#c9cce0;
+    padding: 46px 24px 30px;
+  }
+  .footer-inner{
+    max-width:1200px; margin:0 auto;
+    display:flex; flex-wrap:wrap; justify-content:space-between; gap:24px;
+    padding-bottom:24px;
+    border-bottom:1px solid rgba(255,255,255,0.1);
+  }
+  .footer-brand .name{ font-family:var(--display); font-size:24px; color:var(--white); text-transform:uppercase; font-weight:800; }
+  .footer-brand .prop{ font-size:13px; color:var(--gold-soft); margin-top:4px; }
+  .footer-links{ display:flex; gap:40px; flex-wrap:wrap; }
+  .footer-links h4{ font-family:var(--mono); font-size:11.5px; letter-spacing:1.5px; text-transform:uppercase; color:var(--gold-soft); margin:0 0 12px; }
+  .footer-links a{ display:block; font-size:14px; color:#c9cce0; padding:5px 0; }
+  .footer-links a:hover{ color:var(--gold); }
+  .footer-bottom{
+    max-width:1200px; margin: 20px auto 0;
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+    font-size:12.5px; color:#8b8fa8;
+  }
+
+  /* ---------- WhatsApp floating button ---------- */
+  .wa-float{
+    position:fixed;
+    right:22px;
+    bottom:22px;
+    z-index:200;
+    width:62px;height:62px;
+    border-radius:50%;
+    background:#25D366;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow: 0 10px 26px rgba(0,0,0,0.35);
+    animation: wa-pulse 2.6s ease-in-out infinite;
+  }
+  .wa-float svg{ width:32px;height:32px;color:#fff; }
+  .wa-float:hover{ transform:scale(1.06); }
+  @keyframes wa-pulse{
+    0%,100%{ box-shadow: 0 10px 26px rgba(0,0,0,0.35), 0 0 0 0 rgba(37,211,102,0.5); }
+    50%{ box-shadow: 0 10px 26px rgba(0,0,0,0.35), 0 0 0 10px rgba(37,211,102,0); }
+  }
+
+  /* ---------- modals (About Us / We Specialise In) ---------- */
+  .modal-overlay{
+    position:fixed; inset:0;
+    background: rgba(10,12,26,0.72);
+    backdrop-filter: blur(2px);
+    display:none;
+    align-items:flex-start;
+    justify-content:center;
+    padding: 5vh 20px;
+    z-index:300;
+    overflow-y:auto;
+  }
+  .modal-overlay.active{ display:flex; }
+  .modal-box{
+    background:var(--white);
+    border-radius:18px;
+    max-width:760px;
+    width:100%;
+    padding:0;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.4);
+    animation: modal-in .28s ease;
+    overflow:hidden;
+  }
+  @keyframes modal-in{
+    from{ opacity:0; transform: translateY(16px) scale(0.98); }
+    to{ opacity:1; transform: translateY(0) scale(1); }
+  }
+  .modal-header{
+    background:var(--navy);
+    padding:26px 32px;
+    position:relative;
+    border-bottom:4px solid var(--gold);
+  }
+  .modal-header .eyebrow{ color:var(--gold); margin-bottom:8px; }
+  .modal-header h2{
+    font-family:var(--display);
+    color:var(--white);
+    font-size:32px;
+    text-transform:uppercase;
+    margin:0;
+  }
+  .modal-close{
+    position:absolute; top:20px; right:22px;
+    width:36px;height:36px;
+    border-radius:50%;
+    background: rgba(255,255,255,0.1);
+    border:1px solid rgba(255,255,255,0.25);
+    color:var(--white);
+    font-size:18px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .modal-close:hover{ background:var(--thread); border-color:var(--thread); }
+  .modal-body{ padding:30px 32px 34px; }
+  .modal-body p{ font-size:15.5px; line-height:1.75; color:#3a3d44; margin:0 0 18px; }
+  .modal-body h3{
+    font-family:var(--display);
+    font-size:20px;
+    text-transform:uppercase;
+    color:var(--navy);
+    margin: 6px 0 14px;
+    letter-spacing:0.3px;
+  }
+  .modal-list{ display:grid; gap:12px; margin-bottom:6px; }
+  .modal-list li{
+    display:flex; align-items:flex-start; gap:12px;
+    font-size:15px; font-weight:600; color:var(--navy);
+  }
+  .modal-list li svg{ flex:0 0 auto; width:20px;height:20px; color:var(--thread); margin-top:2px; }
+  .modal-list.specialise li{
+    background:var(--fabric-2);
+    padding:14px 16px;
+    border-radius:10px;
+  }
+  .modal-footer-cta{
+    display:flex; gap:12px; flex-wrap:wrap; margin-top:22px;
+  }
+
+  .sr-only{
+    position:absolute; width:1px;height:1px; padding:0; margin:-1px;
+    overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER / NAV ================= -->
+<header>
+  <div class="nav-wrap">
+    <a href="#home" class="brand">
+      <div class="brand-badge">SB</div>
+      <div class="brand-text">
+        <div class="name">Sri Saibaba Enterprises</div>
+        <div class="sub">Sewing Machine Sales &amp; Service</div>
+      </div>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mainNav">&#9776;</button>
+
+    <nav class="main-nav" id="mainNav">
+      <a href="#home">Home</a>
+      <button class="nav-btn" type="button" data-open-modal="aboutModal">About Us</button>
+      <button class="nav-btn" type="button" data-open-modal="specialiseModal">We Specialise In</button>
+      <a href="#products">Products</a>
+      <a href="#contact">Contact</a>
+      <a href="tel:+919791929945" class="nav-call">
+        <svg viewBox="0 0 24 24" fill="none" width="16" height="16"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.3 21 3 13.7 3 4.9c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .8-.2 1L6.6 10.8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+        97919 29945
+      </a>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div>
+      <div class="eyebrow"><span class="dot"></span> Trusted Since Day One &middot; Hosur, Tamil Nadu</div>
+      <h1>Every Stitch,<br>Built To <span class="accent">Last.</span></h1>
+      <div class="hero-stitch stitch"></div>
+      <p class="lead">Sri Saibaba Enterprises is your local dealer for all types of sewing machines &mdash; sales, service, and genuine spare parts. From single-tailor domestic units to full industrial production lines, we keep Hosur's tailors, boutiques and garment units running.</p>
+      <div class="hero-cta">
+        <button class="btn btn-primary" type="button" data-open-modal="aboutModal">About Us</button>
+        <button class="btn btn-outline" type="button" data-open-modal="specialiseModal">We Specialise In</button>
+        <a class="btn btn-thread" href="https://wa.me/919791929945" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.3c1.4.8 3.1 1.3 4.8 1.3 5.5 0 10-4.5 10-10S17.5 2 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3.1.8.8-3-.2-.3C4 14.9 3.6 13.5 3.6 12 3.6 7.4 7.4 3.6 12 3.6S20.4 7.4 20.4 12 16.6 20.2 12 20.2Zm5-6.6c-.3-.1-1.6-.8-1.9-.9-.2-.1-.4-.1-.6.1-.2.3-.7.9-.8 1-.2.2-.3.2-.5.1-.3-.1-1.2-.4-2.2-1.4-.8-.7-1.4-1.6-1.5-1.9-.2-.3 0-.4.1-.6l.4-.4c.1-.1.2-.3.3-.4.1-.2 0-.4 0-.5-.1-.1-.6-1.5-.9-2-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s1 2.5 1.1 2.7c.1.2 2 3 4.7 4.2.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.6-.6 1.8-1.3.2-.6.2-1.2.2-1.3-.1-.1-.3-.2-.5-.3Z"/></svg>
+          WhatsApp Us
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-art">
+      <div class="machine-card">
+        <svg viewBox="0 0 200 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M20 118 H180" stroke="#3a4278" stroke-width="4" stroke-linecap="round"/>
+          <path d="M35 118 V108 H150 V118" stroke="#D8A63D" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M35 108 C35 70 55 46 100 46 C130 46 132 30 150 30 C165 30 170 42 170 55 V108" stroke="#D8A63D" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+          <circle cx="150" cy="30" r="7" fill="#A63446"/>
+          <path d="M100 46 V90" stroke="#D8A63D" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="1 8"/>
+          <circle cx="100" cy="94" r="4" fill="#A63446"/>
+          <path d="M55 108 h20" stroke="#3a4278" stroke-width="4" stroke-linecap="round"/>
+          <path d="M0 128 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0" stroke="#A63446" stroke-width="2" fill="none" opacity="0.6"/>
+        </svg>
+        <div class="machine-caption">Sales &middot; Service &middot; Genuine Parts</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TRUST STRIP ================= -->
+<div class="trust-strip">
+  <div class="trust-inner">
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      New &amp; Pre-Owned Machines
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Genuine Spare Parts
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Expert Repair &amp; Maintenance
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Trusted Service in Hosur
+    </div>
+  </div>
+</div>
+
+<!-- ================= ABOUT TEASER ================= -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="eyebrow"><span class="dot" style="background:var(--thread)"></span> Who We Are</div>
+      <h2>Reliable Sewing Solutions for Hosur</h2>
+      <p>A trusted name for tailors, boutiques, garment manufacturers and homes &mdash; for both new purchases and honest servicing.</p>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-copy">
+        <p>Sri Saibaba Enterprises is a trusted sewing machine sales and service provider located in Hosur. We specialise in all types of sewing machine sales, repairs, maintenance, and genuine spare parts for both domestic and industrial needs.</p>
+        <p>With a strong commitment to quality, reliability, and customer satisfaction, we provide the right sewing solutions for tailors, boutiques, garment manufacturers, businesses, and individual customers.</p>
+        <button class="btn btn-thread" type="button" data-open-modal="aboutModal">Read Full Story</button>
+      </div>
+
+      <div class="learn-more-card">
+        <h3 style="font-family:var(--display); text-transform:uppercase; color:var(--navy); margin:0 0 16px; font-size:20px;">Why Customers Trust Us</h3>
+        <ul class="check-list">
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> All types of sewing machine sales &amp; service</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Domestic &amp; industrial sewing machines</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Affordable pricing, friendly support</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Trusted service in Hosur</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WE SPECIALISE IN ================= -->
+<section class="specialise-section light-on-dark" id="specialise">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="eyebrow"><span class="dot"></span> Our Expertise</div>
+      <h2>We Specialise In</h2>
+      <p>From the workshop floor to the family tailoring table &mdash; one team, every machine type.</p>
+    </div>
+
+    <div class="spec-grid">
+      <div class="spec-card">
+        <div class="spec-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 20h16M6 20V9l6-5 6 5v11" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+        <h3>Industrial Machines</h3>
+        <p>High-speed single needle, heavy-duty units for garment production.</p>
+      </div>
+      <div class="spec-card">
+        <div class="spec-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h16M4 6h16M4 18h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <h3>Domestic Machines</h3>
+        <p>Reliable home sewing machines for everyday tailoring needs.</p>
+      </div>
+      <div class="spec-card">
+        <div class="spec-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.8"/><path d="M12 8v4l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <h3>Overlock &amp; Interlock</h3>
+        <p>Clean edge-finishing machines for professional garment work.</p>
+      </div>
+      <div class="spec-card">
+        <div class="spec-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 4l16 16M20 4 4 20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <h3>Zigzag Machines</h3>
+        <p>Versatile stitching machines for decorative and functional seams.</p>
+      </div>
+      <div class="spec-card">
+        <div class="spec-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v18M5 8l7-5 7 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Installation &amp; Setup</h3>
+        <p>On-site machine installation and setup done right the first time.</p>
+      </div>
+      <div class="spec-card">
+        <div class="spec-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M14.7 6.3a1 1 0 0 1 1.4 0l1.6 1.6a1 1 0 0 1 0 1.4L9.4 17.6l-3.4.7.7-3.4 8.3-8.3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+        <h3>Repair &amp; Maintenance</h3>
+        <p>Expert diagnosis and repair to keep every machine running smoothly.</p>
+      </div>
+      <div class="spec-card">
+        <div class="spec-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <h3>Genuine Spare Parts</h3>
+        <p>Original parts and accessories for lasting machine performance.</p>
+      </div>
+      <div class="spec-card">
+        <div class="spec-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21c-4.5-2.2-8-5.7-8-10V6l8-3 8 3v5c0 4.3-3.5 7.8-8 10Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+        <h3>Annual Service &amp; Support</h3>
+        <p>Scheduled servicing and dependable customer support all year.</p>
+      </div>
+    </div>
+
+    <div style="margin-top:36px; text-align:center;">
+      <button class="btn btn-primary" type="button" data-open-modal="specialiseModal">See Full Details</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRODUCTS ================= -->
+<section id="products">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="eyebrow"><span class="dot" style="background:var(--thread)"></span> Our Range</div>
+      <h2>Machines For Every Workshop</h2>
+      <p>Editable product range &mdash; swap in your own machine names, brands and photos here.</p>
+    </div>
+
+    <div class="product-grid">
+      <div class="product-card">
+        <div class="product-media">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 20h16M6 20V9l6-5 6 5v11" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="product-body">
+          <div class="tag">Industrial</div>
+          <h3>Single Needle Lockstitch</h3>
+          <p>High-speed, heavy-duty stitching for garment production lines.</p>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-media">
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.4"/><path d="M12 8v4l3 2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        </div>
+        <div class="product-body">
+          <div class="tag">Finishing</div>
+          <h3>Overlock / Interlock</h3>
+          <p>Neat edge-finishing machines built for daily production use.</p>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-media">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 12h16M4 6h16M4 18h16" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        </div>
+        <div class="product-body">
+          <div class="tag">Domestic</div>
+          <h3>Home Sewing Machines</h3>
+          <p>Compact and easy-to-use machines for household tailoring.</p>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-media">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 4l16 16M20 4 4 20" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        </div>
+        <div class="product-body">
+          <div class="tag">Specialty</div>
+          <h3>Zigzag Machines</h3>
+          <p>Flexible stitching for decorative work and reinforced seams.</p>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-media">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 3v18M5 8l7-5 7 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="product-body">
+          <div class="tag">Heavy Duty</div>
+          <h3>Post Bed &amp; Cylinder Bed</h3>
+          <p>Suited for leather, bags, shoes and heavy fabric work.</p>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-media">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        </div>
+        <div class="product-body">
+          <div class="tag">Accessories</div>
+          <h3>Spare Parts &amp; Accessories</h3>
+          <p>Genuine needles, bobbins, motors and machine attachments.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="contact-section" id="contact">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="eyebrow"><span class="dot" style="background:var(--thread)"></span> Get In Touch</div>
+      <h2>Visit Or Call Us Today</h2>
+      <p>Have a machine that needs servicing, or looking to buy new? Reach out &mdash; we're happy to help.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="contact-row">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.3 21 3 13.7 3 4.9c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .8-.2 1L6.6 10.8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></div>
+          <div class="txt">
+            <div class="label">Phone</div>
+            <div class="val"><a href="tel:+919791929945">97919 29945</a> &nbsp;/&nbsp; <a href="tel:+918973719371">89737 19371</a></div>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.3c1.4.8 3.1 1.3 4.8 1.3 5.5 0 10-4.5 10-10S17.5 2 12 2Z"/></svg></div>
+          <div class="txt">
+            <div class="label">WhatsApp</div>
+            <div class="val"><a href="https://wa.me/919791929945" target="_blank" rel="noopener">Chat with us instantly</a></div>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21c-4.5-4-8-7.7-8-11.5A8 8 0 0 1 20 9.5C20 13.3 16.5 17 12 21Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.6" stroke="currentColor" stroke-width="1.7"/></svg></div>
+          <div class="txt">
+            <div class="label">Address</div>
+            <div class="val">#17/1, Opp. Coop Tex Showroom,<br>GRT Jewellery Back Side, Bagalur Road,<br>Hosur &ndash; 635109</div>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+          <div class="txt">
+            <div class="label">Working Hours</div>
+            <div class="val">Mon &ndash; Sat, 9:30 AM &ndash; 8:30 PM</div>
+          </div>
+        </div>
+        <div style="margin-top:22px;">
+          <a class="btn btn-thread" href="https://wa.me/919791929945" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.3c1.4.8 3.1 1.3 4.8 1.3 5.5 0 10-4.5 10-10S17.5 2 12 2Z"/></svg>
+            Message Us on WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="map-wrap">
+        <iframe
+          src="https://www.google.com/maps?q=%2317%2F1%2C%20Opp%20Coop%20Tex%20Showroom%2C%20GRT%20Jewellery%20Back%20Side%2C%20Bagalur%20Road%2C%20Hosur%20635109&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Sri Saibaba Enterprises location map">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="name">Sri Saibaba Enterprises</div>
+      <div class="prop">Prop: K.B. Ananda Krishnan</div>
+    </div>
+    <div class="footer-links">
+      <div>
+        <h4>Explore</h4>
+        <a href="#home">Home</a>
+        <button class="nav-btn" style="padding:5px 0; color:#c9cce0; font-weight:400; font-size:14px;" type="button" data-open-modal="aboutModal">About Us</button>
+        <button class="nav-btn" style="padding:5px 0; color:#c9cce0; font-weight:400; font-size:14px;" type="button" data-open-modal="specialiseModal">We Specialise In</button>
+        <a href="#products">Products</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <a href="tel:+919791929945">97919 29945</a>
+        <a href="tel:+918973719371">89737 19371</a>
+        <a href="https://wa.me/919791929945" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+      <div>
+        <h4>Location</h4>
+        <a href="#contact">Bagalur Road, Hosur &ndash; 635109</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; <span id="year"></span> Sri Saibaba Enterprises. All rights reserved.</span>
+    <span>Dealers in all types of sewing machines &mdash; Sales &amp; Service.</span>
+  </div>
+</footer>
+
+<!-- ================= WHATSAPP FLOAT (all pages) ================= -->
+<a class="wa-float" href="https://wa.me/919791929945" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.3c1.4.8 3.1 1.3 4.8 1.3 5.5 0 10-4.5 10-10S17.5 2 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3.1.8.8-3-.2-.3C4 14.9 3.6 13.5 3.6 12 3.6 7.4 7.4 3.6 12 3.6S20.4 7.4 20.4 12 16.6 20.2 12 20.2Zm5-6.6c-.3-.1-1.6-.8-1.9-.9-.2-.1-.4-.1-.6.1-.2.3-.7.9-.8 1-.2.2-.3.2-.5.1-.3-.1-1.2-.4-2.2-1.4-.8-.7-1.4-1.6-1.5-1.9-.2-.3 0-.4.1-.6l.4-.4c.1-.1.2-.3.3-.4.1-.2 0-.4 0-.5-.1-.1-.6-1.5-.9-2-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s1 2.5 1.1 2.7c.1.2 2 3 4.7 4.2.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.6-.6 1.8-1.3.2-.6.2-1.2.2-1.3-.1-.1-.3-.2-.5-.3Z"/></svg>
+</a>
+
+<!-- ================= MODAL: ABOUT US ================= -->
+<div class="modal-overlay" id="aboutModal" role="dialog" aria-modal="true" aria-labelledby="aboutModalTitle">
+  <div class="modal-box">
+    <div class="modal-header">
+      <button class="modal-close" type="button" data-close-modal aria-label="Close">&times;</button>
+      <div class="eyebrow"><span class="dot"></span> Who We Are</div>
+      <h2 id="aboutModalTitle">About Us</h2>
+    </div>
+    <div class="modal-body">
+      <p>Sri Saibaba Enterprises is a trusted sewing machine sales and service provider located in Hosur. We specialize in all types of sewing machine sales, repairs, maintenance, and genuine spare parts for both domestic and industrial needs.</p>
+      <p>With a strong commitment to quality, reliability, and customer satisfaction, we provide the right sewing solutions for tailors, boutiques, garment manufacturers, businesses, and individual customers. Whether you're purchasing a new machine, looking for a quality pre-owned machine, or need expert servicing, our experienced team is here to help.</p>
+      <p>We offer a wide range of sewing machines from leading brands along with professional after-sales support to ensure long-lasting performance. At Sri Saibaba Enterprises, our goal is to deliver dependable products, honest service, and lasting relationships with every customer.</p>
+
+      <h3>Why Customers Trust Us</h3>
+      <ul class="modal-list">
+        <li><svg viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> All Types of Sewing Machine Sales &amp; Service</li>
+        <li><svg viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Domestic &amp; Industrial Sewing Machines</li>
+        <li><svg viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> New &amp; Pre-Owned Machines</li>
+        <li><svg viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Genuine Spare Parts &amp; Accessories</li>
+        <li><svg viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Expert Repair &amp; Maintenance</li>
+        <li><svg viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Affordable Pricing</li>
+        <li><svg viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Friendly Customer Support</li>
+        <li><svg viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Trusted Service in Hosur</li>
+      </ul>
+
+      <div class="modal-footer-cta">
+        <a class="btn btn-thread" href="https://wa.me/919791929945" target="_blank" rel="noopener">WhatsApp Us</a>
+        <a class="btn btn-outline" style="color:var(--navy); border-color:rgba(0,0,0,0.2);" href="tel:+919791929945">Call 97919 29945</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= MODAL: WE SPECIALISE IN ================= -->
+<div class="modal-overlay" id="specialiseModal" role="dialog" aria-modal="true" aria-labelledby="specialiseModalTitle">
+  <div class="modal-box">
+    <div class="modal-header">
+      <button class="modal-close" type="button" data-close-modal aria-label="Close">&times;</button>
+      <div class="eyebrow"><span class="dot"></span> Our Expertise</div>
+      <h2 id="specialiseModalTitle">We Specialise In</h2>
+    </div>
+    <div class="modal-body">
+      <ul class="modal-list specialise">
+        <li><svg viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Industrial Sewing Machines</li>
+        <li><svg viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Domestic Sewing Machines</li>
+        <li><svg viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Overlock &amp; Interlock Machines</li>
+        <li><svg viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Zigzag Sewing Machines</li>
+        <li><svg viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Machine Installation &amp; Setup</li>
+        <li><svg viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Sewing Machine Repair &amp; Maintenance</li>
+        <li><svg viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Genuine Spare Parts &amp; Accessories</li>
+        <li><svg viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Annual Service &amp; Customer Support</li>
+      </ul>
+
+      <div class="modal-footer-cta">
+        <a class="btn btn-thread" href="https://wa.me/919791929945" target="_blank" rel="noopener">WhatsApp Us</a>
+        <a class="btn btn-outline" style="color:var(--navy); border-color:rgba(0,0,0,0.2);" href="tel:+919791929945">Call 97919 29945</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Mobile menu toggle
+  var menuToggle = document.getElementById('menuToggle');
+  var mainNav = document.getElementById('mainNav');
+  menuToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mainNav.querySelectorAll('a').forEach(function(link){
+    link.addEventListener('click', function(){ mainNav.classList.remove('open'); });
+  });
+
+  // Modal handling
+  var openButtons = document.querySelectorAll('[data-open-modal]');
+  var closeButtons = document.querySelectorAll('[data-close-modal]');
+  var overlays = document.querySelectorAll('.modal-overlay');
+  var lastFocused = null;
+
+  function openModal(id){
+    var modal = document.getElementById(id);
+    if(!modal) return;
+    lastFocused = document.activeElement;
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+    var closeBtn = modal.querySelector('.modal-close');
+    if(closeBtn) closeBtn.focus();
+    mainNav.classList.remove('open');
+  }
+
+  function closeModal(modal){
+    modal.classList.remove('active');
+    document.body.style.overflow = '';
+    if(lastFocused) lastFocused.focus();
+  }
+
+  openButtons.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      openModal(btn.getAttribute('data-open-modal'));
+    });
+  });
+
+  closeButtons.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      closeModal(btn.closest('.modal-overlay'));
+    });
+  });
+
+  overlays.forEach(function(overlay){
+    overlay.addEventListener('click', function(e){
+      if(e.target === overlay) closeModal(overlay);
+    });
+  });
+
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){
+      overlays.forEach(function(overlay){
+        if(overlay.classList.contains('active')) closeModal(overlay);
+      });
+    }
+  });
+</script>
+
+</body>
+</html>
